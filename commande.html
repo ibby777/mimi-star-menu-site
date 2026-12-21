@@ -240,7 +240,7 @@ body { padding-bottom: 150px; }
   <label class="f">Votre nom<input type="text" id="who" autocomplete="name" required></label>
   <div class="grp">Mode</div>
   <div class="pay" role="radiogroup" aria-label="Retrait ou livraison"><label><input type="radio" name="mode" value="take"><span>À emporter</span></label><label><input type="radio" name="mode" value="deliv"><span>Livraison</span></label></div>
-  <div class="locbox" id="locbox" hidden><p>Frais de livraison : <b>5 à 20 dh</b> selon la distance depuis le restaurant, confirmés sur WhatsApp.</p><p class="loc" id="locst"></p><button type="button" class="clear" id="locbtn">Partager ma position</button></div>
+  <div class="locbox" id="locbox" hidden><p>Frais de livraison : <b>5 à 20 dh</b> selon la distance depuis le restaurant, confirmés sur WhatsApp.</p><p class="loc">Après l’envoi, envoyez-nous votre position sur WhatsApp.</p></div>
   <div class="grp">Paiement</div>
   <div class="pay" role="radiogroup" aria-label="Mode de paiement"><label><input type="radio" name="pay" value="cash"><span>Espèces</span></label><label><input type="radio" name="pay" value="virement"><span>Par virement</span></label></div>
   <p class="note-pay" id="paynote"></p><p class="err" id="err" role="alert"></p>
@@ -316,17 +316,9 @@ sheet.querySelector(".sheet__bg").onclick=closeSheet;
 document.getElementById("close").onclick=closeSheet;
 document.addEventListener("keydown",function(e){if(e.key==="Escape")closeSheet()});
 document.getElementById("clear").onclick=function(){cart={};save();render()};
-var pos=null,locst=document.getElementById("locst"),locbox=document.getElementById("locbox");
-function getPos(){
-  pos=null;
-  if(!navigator.geolocation){locst.textContent="Position indisponible : envoyez-la sur WhatsApp (pièce jointe → Position).";return}
-  locst.textContent="Recherche de votre position…";
-  navigator.geolocation.getCurrentPosition(function(p){pos=p.coords.latitude.toFixed(6)+","+p.coords.longitude.toFixed(6);locst.textContent="✓ Position ajoutée à la commande."},
-    function(){locst.textContent="Position non partagée : envoyez-la sur WhatsApp (pièce jointe → Position)."},{enableHighAccuracy:true,timeout:12000});
-}
-document.getElementById("locbtn").onclick=getPos;
+var locbox=document.getElementById("locbox");
 [].forEach.call(document.querySelectorAll("input[name=mode]"),function(r){r.onchange=function(){
-  err.textContent="";locbox.hidden=r.value!=="deliv";if(r.value==="deliv")getPos();
+  err.textContent="";locbox.hidden=r.value!=="deliv";
 }});
 [].forEach.call(document.querySelectorAll("input[name=pay]"),function(r){r.onchange=function(){
   err.textContent="";
@@ -344,7 +336,7 @@ send.onclick=function(){
   m.push("","Total : "+T.t+" dh"+(d?" + livraison (5 à 20 dh)":""));
   m.push("Nom : "+who);
   m.push("Mode : "+(d?"Livraison":"À emporter"));
-  if(d)m.push("Position : "+(pos?"https://maps.google.com/?q="+pos:"je vous l’envoie ici sur WhatsApp"));
+  if(d)m.push("Position : je vous l’envoie ici sur WhatsApp");
   m.push("Paiement : "+(pay.value==="virement"?"Par virement — merci de m’envoyer le RIB":"Espèces"));
   window.open("https://wa.me/"+PHONE+"?text="+encodeURIComponent(m.join("\n")),"_blank");
 };
