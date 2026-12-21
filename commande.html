@@ -238,6 +238,7 @@ body { padding-bottom: 150px; }
   <ul class="lines" id="lines"></ul>
   <div class="total"><span>Total</span><span id="total">0 dh</span></div>
   <label class="f">Votre nom<input type="text" id="who" autocomplete="name" required></label>
+  <label class="f">Remarque (facultatif)<textarea id="rem" rows="2" maxlength="300" placeholder="Ex. sans oignon, étage, point de repère…"></textarea></label>
   <div class="grp">Mode</div>
   <div class="pay" role="radiogroup" aria-label="Retrait ou livraison"><label><input type="radio" name="mode" value="take"><span>À emporter</span></label><label><input type="radio" name="mode" value="deliv"><span>Livraison</span></label></div>
   <div class="locbox" id="locbox" hidden><p>Frais de livraison : <b>5 à 20 dh</b> selon la distance depuis le restaurant, confirmés sur WhatsApp.</p><p class="loc">Après l’envoi, envoyez-nous votre position sur WhatsApp.</p></div>
@@ -335,6 +336,7 @@ send.onclick=function(){
   Object.keys(cart).forEach(function(k){m.push("• "+cart[k]+" × "+info[k].n+" — "+cart[k]*unit(k)+" dh")});
   m.push("","Total : "+T.t+" dh"+(d?" + livraison (5 à 20 dh)":""));
   m.push("Nom : "+who);
+  var rem=document.getElementById("rem").value.trim();if(rem)m.push("Remarque : "+rem);
   m.push("Mode : "+(d?"Livraison":"À emporter"));
   if(d)m.push("Position : je vous l’envoie ici sur WhatsApp");
   m.push("Paiement : "+(pay.value==="virement"?"Par virement — merci de m’envoyer le RIB":"Espèces"));
