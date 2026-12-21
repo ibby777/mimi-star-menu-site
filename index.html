@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menu – Mimi Star Café &amp; Restaurant</title>
+<meta name="description" content="Le menu de Mimi Star, café et restaurant : pizzas, tacos, burgers, plats, pâtes, jus et boissons.">
+<meta name="theme-color" content="#0c0b09">
+<style>
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/bricolage-grotesque-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:200 800;font-display:swap;src:url(fonts/bricolage-grotesque-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF;}
+:root {
+  --ink: #0c0b09;
+  --ink-2: #16130f;
+  --line: #2b261d;
+  --paper: #f2ebdd;
+  --muted: #aaa08c;
+  --saffron: #f0b23c;
+  --chili: #ff6a45;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 66px; background: var(--ink); -webkit-text-size-adjust: 100%; }
+body {
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  background: var(--ink); color: var(--paper);
+  line-height: 1.35; font-size: 17px;
+  padding-bottom: 92px;
+}
+::selection { background: var(--saffron); color: var(--ink); }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--saffron); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 560px; margin: 0 auto; padding: 0 20px; }
+
+/* ---------- hero ---------- */
+.hero { position: relative; min-height: 100svh; display: flex; flex-direction: column; justify-content: flex-end; overflow: hidden; padding-bottom: 96px; }
+.hero__photo { position: absolute; inset: 0 0 auto 0; height: 64svh; }
+.hero__photo img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; display: block; }
+.hero__photo::after {
+  content: ""; position: absolute; inset: 0;
+  background:
+    linear-gradient(to bottom, var(--ink) 0%, rgba(12,11,9,0) 22%, rgba(12,11,9,0) 52%, var(--ink) 100%),
+    radial-gradient(ellipse at 50% 45%, rgba(12,11,9,0) 52%, var(--ink) 100%);
+}
+.hero__top { position: absolute; top: 18px; left: 0; right: 0; z-index: 2; }
+.hero__top .wrap { display: flex; align-items: center; justify-content: space-between; }
+.brandmark { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+.brandmark img { display: block; height: 78px; width: auto; border-radius: 18px; }
+.pill { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; background: #14110d; border: 1px solid #3a3326; font-size: 13px; font-weight: 600; text-decoration: none;  }
+.pill svg { width: 15px; height: 15px; fill: var(--saffron); }
+.hero__body { position: relative; z-index: 2; }
+h1 { font-weight: 800; text-transform: uppercase; font-size: clamp(72px, 25vw, 132px); line-height: .82; letter-spacing: -.035em; }
+h1 span { display: block; overflow: hidden; }
+h1 span i { display: block; font-style: normal; transform: translateY(105%); animation: rise 1s var(--ease) forwards; }
+h1 span:nth-child(2) i { animation-delay: .12s; color: var(--saffron); }
+@keyframes rise { to { transform: none; } }
+.hero__sub { margin-top: 16px; font-size: 18px; color: var(--muted); max-width: 30ch; }
+.hero__sub b { color: var(--paper); font-weight: 600; }
+.cta-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 24px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 52px; padding: 0 18px; border-radius: 14px; font: 700 16px/1 "Bricolage Grotesque", system-ui, sans-serif; text-decoration: none; border: 1.5px solid #3d3527; background: var(--ink-2); color: var(--paper); transition: transform .25s var(--ease), background .25s; }
+.btn:active { transform: scale(.97); }
+.btn svg { width: 18px; height: 18px; flex: none; }
+.btn--review { grid-column: 1 / -1; background: var(--saffron); color: var(--ink); border-color: var(--saffron); min-height: 58px; font-size: 17px; }
+.btn--review svg { fill: var(--ink); }
+
+/* ---------- nav ---------- */
+.catnav { position: sticky; top: 0; z-index: 20; background: #0c0b09; border-bottom: 1px solid var(--line); }
+.catnav ul { list-style: none; display: flex; gap: 8px; overflow-x: auto; padding: 11px 20px; scrollbar-width: none; max-width: 560px; margin: 0 auto; }
+.catnav ul::-webkit-scrollbar { display: none; }
+.catnav a { display: block; white-space: nowrap; text-decoration: none; padding: 8px 15px; border-radius: 999px; border: 1px solid #38301f; font-size: 14.5px; font-weight: 600; color: var(--muted); transition: background .25s, color .25s, border-color .25s; }
+.catnav a.on { background: var(--saffron); border-color: var(--saffron); color: var(--ink); }
+
+/* ---------- menu ---------- */
+.cat { padding-top: 54px; content-visibility: auto; contain-intrinsic-size: auto 760px; }
+.cat h2 { font-weight: 800; text-transform: uppercase; font-size: clamp(40px, 12vw, 58px); line-height: .9; letter-spacing: -.03em; }
+.cat .note { margin-top: 8px; color: var(--muted); font-size: 15px; }
+.shot { margin: 22px 0 8px; border-radius: 20px; overflow: hidden; background: #1a1612; aspect-ratio: 4 / 3; }
+.shot img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.items { list-style: none; margin-top: 14px; }
+.items li { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; padding: 13px 0; border-bottom: 1px solid var(--line); }
+.items li:last-child { border-bottom: 0; }
+.name { font-size: 18px; font-weight: 500; }
+.tag { display: inline-flex; align-items: center; gap: 5px; margin-left: 8px; padding: 3px 9px 3px 7px; border-radius: 999px; background: rgba(255,106,69,.14); color: var(--chili); font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; vertical-align: 2px; }
+.tag svg { width: 11px; height: 11px; fill: currentColor; }
+.price { flex: none; font-weight: 800; font-size: 20px; color: var(--saffron); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.price small { font-size: 12px; font-weight: 600; color: var(--muted); margin-left: 3px; letter-spacing: .04em; }
+
+/* ---------- review ---------- */
+.review { margin-top: 74px; background: var(--saffron); color: var(--ink); padding: 54px 0 58px; }
+.review h2 { font-weight: 800; text-transform: uppercase; font-size: clamp(42px, 13vw, 64px); line-height: .88; letter-spacing: -.035em; }
+.review p { margin-top: 16px; font-size: 18px; max-width: 32ch; font-weight: 500; }
+.stars { display: flex; gap: 6px; margin-top: 26px; }
+.stars svg { width: 38px; height: 38px; fill: var(--ink); }
+.review .btn { margin-top: 28px; width: 100%; background: var(--ink); color: var(--paper); border-color: var(--ink); min-height: 60px; font-size: 18px; }
+.review .btn svg { fill: var(--saffron); }
+
+/* ---------- footer ---------- */
+footer { padding: 46px 0 30px; color: var(--muted); font-size: 15px; }
+footer .big { color: var(--paper); font-weight: 800; font-size: 26px; letter-spacing: -.02em; text-transform: uppercase; }
+footer p + p { margin-top: 6px; }
+footer a { color: var(--paper); text-underline-offset: 3px; }
+
+/* ---------- bottom bar ---------- */
+.bar { position: fixed; z-index: 30; left: 0; right: 0; bottom: 0; padding: 10px 12px calc(10px + env(safe-area-inset-bottom)); background: #0c0b09; border-top: 1px solid var(--line); }
+.bar div { max-width: 560px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr 1.25fr; gap: 8px; }
+.bar a { display: flex; align-items: center; justify-content: center; gap: 7px; min-height: 48px; border-radius: 13px; font-weight: 700; font-size: 15px; text-decoration: none; border: 1.5px solid #3d3527; background: var(--ink-2); }
+.bar a svg { width: 17px; height: 17px; }
+.bar a.rev { background: var(--saffron); border-color: var(--saffron); color: var(--ink); }
+.bar a.rev svg { fill: var(--ink); }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  h1 span i { animation: none; transform: none; }
+}
+@media (min-width: 700px) {
+  body { font-size: 18px; }
+  .hero { min-height: 92vh; }
+}
+
+.tag--plain { background: none; color: var(--muted); padding: 0; margin-left: 10px; font-size: 13px; text-transform: none; letter-spacing: .01em; font-weight: 600; font-style: italic; }
+.flogo { display: block; width: 130px; height: auto;  margin-bottom: 18px; }
+.hero__top { top: 10px; }
+
+
+.flogo { border-radius: 22px; }
+
+.desc { display: block; margin-top: 3px; font-size: 14px; font-weight: 400; color: var(--muted); line-height: 1.35; }
+.extra { margin-top: 6px; padding: 12px 14px; border: 1px dashed #4b3f26; border-radius: 12px; font-size: 15px; font-weight: 600; color: var(--saffron); }
+
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.hero { text-align: center; }
+.hero__photo { inset: 0; height: auto; }
+.hero__photo img { object-position: 40% 50%; }
+.hero__photo::after { background: linear-gradient(to bottom, rgba(12,11,9,.45) 0%, rgba(12,11,9,.30) 30%, rgba(12,11,9,.72) 62%, #0c0b09 94%); }
+.hero__top .wrap { justify-content: flex-end; }
+.hero__logo { display: block; width: min(54vw, 220px); height: auto; aspect-ratio: 1; border-radius: 50%; margin: 0 auto 20px; box-shadow: 0 14px 44px rgba(0,0,0,.6), 0 0 0 1.5px rgba(240,178,60,.4); animation: pop 1s var(--ease) both; }
+@keyframes pop { from { opacity: 0; transform: scale(.86); } to { opacity: 1; transform: none; } }
+.hero__sub { margin: 0 auto; max-width: 28ch; color: #d3c9b4; }
+.flogo { width: 120px; border-radius: 50%; }
+@media (prefers-reduced-motion: reduce) { .hero__logo { animation: none; } }
+
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="hero__photo"><img src="img/interior.jpg" alt="L’intérieur de Mimi Star : tables en bois, fauteuils beiges et éclairage chaleureux" width="1600" height="1069" fetchpriority="high"></div>
+  <div class="hero__top"><div class="wrap">
+    <a class="pill" href="https://search.google.com/local/writereview?placeid=ChIJp6zqmKJLmA0R_vPUCpkGPLo" target="_blank" rel="noopener"><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.00,6.00 L61.17,36.63 L93.75,37.79 L68.07,57.87 L77.04,89.21 L50.00,71.00 L22.96,89.21 L31.93,57.87 L6.25,37.79 L38.83,36.63Z"/></svg>Avis Google</a>
+  </div></div>
+  <div class="hero__body"><div class="wrap">
+    <img class="hero__logo" src="img/logo.jpg" width="480" height="480" alt="Mimi Star – Café &amp; Restaurant">
+    <h1 class="sr">Mimi Star – Menu</h1>
+    <p class="hero__sub"><b>Le menu.</b> Des ingrédients frais. Une touche de passion.</p>
+    <div class="cta-row">
+      <a class="btn btn--review" href="https://search.google.com/local/writereview?placeid=ChIJp6zqmKJLmA0R_vPUCpkGPLo" target="_blank" rel="noopener"><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.00,6.00 L61.17,36.63 L93.75,37.79 L68.07,57.87 L77.04,89.21 L50.00,71.00 L22.96,89.21 L31.93,57.87 L6.25,37.79 L38.83,36.63Z"/></svg>Laisser un avis Google</a>
+      <a class="btn" href="tel:+212754520190"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Appeler</a>
+      <a class="btn" href="https://wa.me/212754520190" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.6z"/></svg>WhatsApp</a>
+    </div>
+  </div></div>
+</header>
+<nav class="catnav" aria-label="Catégories"><ul><li><a href="#pizzas">Pizzas</a></li><li><a href="#plats">Plats</a></li><li><a href="#pates">Pâtes</a></li><li><a href="#pasticcio">Pasticcio</a></li><li><a href="#tacos">Tacos</a></li><li><a href="#burgers">Burgers</a></li><li><a href="#sandwichs">Sandwichs</a></li><li><a href="#salade">Salade</a></li><li><a href="#jus">Jus</a></li><li><a href="#boissons">Boissons</a></li></ul></nav>
+<main>
+
+<section class="cat" id="pizzas"><div class="wrap"><h2>Pizzas</h2><div class="shot"><img src="img/pizza.jpg" alt="Pizza garnie" loading="lazy" decoding="async" width="900" height="675"></div><ul class="items"><li><span class="name">Pizza Thon</span><span class="price">30<small>dh</small></span></li><li><span class="name">Pizza Poulet</span><span class="price">40<small>dh</small></span></li><li><span class="name">Pizza Margarita</span><span class="price">25<small>dh</small></span></li><li><span class="name">Pizza Mixte</span><span class="price">45<small>dh</small></span></li><li><span class="name">Pizza Jambon / Charcuterie</span><span class="price">40<small>dh</small></span></li><li><span class="name">Pizza Quatre Saisons</span><span class="price">45<small>dh</small></span></li><li><span class="name">Pizza Quatre Fromages</span><span class="price">40<small>dh</small></span></li><li><span class="name">Pizza Viande Hachée</span><span class="price">40<small>dh</small></span></li><li><span class="name">Pizza Végétarienne</span><span class="price">35<small>dh</small></span></li><li><span class="name">Pizza Fruit de mer</span><span class="price">45<small>dh</small></span></li><li><span class="name">Pizza MimiStar<span class="tag"><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.00,6.00 L61.17,36.63 L93.75,37.79 L68.07,57.87 L77.04,89.21 L50.00,71.00 L22.96,89.21 L31.93,57.87 L6.25,37.79 L38.83,36.63Z"/></svg>Maison</span></span><span class="price">50<small>dh</small></span></li></ul></div></section><section class="cat" id="plats"><div class="wrap"><h2>Plats</h2><div class="shot"><img src="img/plat.jpg" alt="Émincé de poulet grillé avec frites et salade" loading="lazy" decoding="async" width="900" height="675"></div><ul class="items"><li><span class="name">Plat Viande Hachée</span><span class="price">40<small>dh</small></span></li><li><span class="name">Plat Dinde</span><span class="price">35<small>dh</small></span></li><li><span class="name">Plat Nugget</span><span class="price">40<small>dh</small></span></li><li><span class="name">Plat Mixte</span><span class="price">45<small>dh</small></span></li><li><span class="name">Émincé de Poulet</span><span class="price">45<small>dh</small></span></li><li><span class="name">Émincé de Bœuf</span><span class="price">50<small>dh</small></span></li><li><span class="name">Plat Chicken</span><span class="price">48<small>dh</small></span></li><li><span class="name">Madfouna<span class="tag tag--plain">Par commande</span></span><span class="price">160<small>dh</small></span></li></ul></div></section><section class="cat" id="pates"><div class="wrap"><h2>Pâtes</h2><p class="note">Tagliatelle · Penne · Spaghetti</p><div class="shot"><img src="img/pates.jpg" alt="Deux assiettes de pâtes : sauce tomate et sauce blanche" loading="lazy" decoding="async" width="900" height="675"></div><ul class="items"><li><span class="name">Napolitaine</span><span class="price">33<small>dh</small></span></li><li><span class="name">Bolognese</span><span class="price">35<small>dh</small></span></li><li><span class="name">Alfredo</span><span class="price">35<small>dh</small></span></li><li><span class="name">Carbonara</span><span class="price">35<small>dh</small></span></li><li><span class="name">Fruits de mer</span><span class="price">40<small>dh</small></span></li></ul></div></section><section class="cat" id="pasticcio"><div class="wrap"><h2>Pasticcio</h2><div class="shot"><img src="img/pasticcio.jpg" alt="Pasticcio gratiné servi dans une assiette ronde" loading="lazy" decoding="async" width="900" height="675"></div><ul class="items"><li><span class="name">Pasticcio Dinde</span><span class="price">35<small>dh</small></span></li><li><span class="name">Pasticcio Dinde Fumée</span><span class="price">35<small>dh</small></span></li><li><span class="name">Pasticcio viande hachée</span><span class="price">35<small>dh</small></span></li><li><span class="name">Pasticcio mixte</span><span class="price">35<small>dh</small></span></li><li><span class="name">Pasticcio Fruits de mer</span><span class="price">40<small>dh</small></span></li><li><span class="name">Pasticcio Qasria</span><span class="price">160<small>dh</small></span></li></ul></div></section><section class="cat" id="tacos"><div class="wrap"><h2>Tacos</h2><div class="shot"><img src="img/tacos.jpg" alt="Tacos grillé coupé en deux, viande hachée et fromage fondu" loading="lazy" decoding="async" width="900" height="675"></div><ul class="items"><li><span class="name">Tacos jambon</span><span class="price">35<small>dh</small></span></li><li><span class="name">Tacos dinde</span><span class="price">35<small>dh</small></span></li><li><span class="name">Tacos mixte</span><span class="price">35<small>dh</small></span></li><li><span class="name">Tacos viande hachée</span><span class="price">35<small>dh</small></span></li><li><span class="name">Tacos nugget</span><span class="price">35<small>dh</small></span></li><li><span class="name">Tacos cordon bleu</span><span class="price">45<small>dh</small></span></li><li><span class="name">Tacos gratiné</span><span class="price">45<small>dh</small></span></li><li><span class="name">Tacos XL</span><span class="price">65<small>dh</small></span></li><li><span class="name">Tacos MimiStar<span class="tag"><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.00,6.00 L61.17,36.63 L93.75,37.79 L68.07,57.87 L77.04,89.21 L50.00,71.00 L22.96,89.21 L31.93,57.87 L6.25,37.79 L38.83,36.63Z"/></svg>Maison</span></span><span class="price">85<small>dh</small></span></li></ul></div></section><section class="cat" id="burgers"><div class="wrap"><h2>Burgers</h2><div class="shot"><img src="img/burger.jpg" alt="Cheeseburger et frites" loading="lazy" decoding="async" width="900" height="675"></div><ul class="items"><li><span class="name">Cheese burger</span><span class="price">30<small>dh</small></span></li><li><span class="name">Double cheese burger</span><span class="price">40<small>dh</small></span></li><li><span class="name">Royal burger</span><span class="price">55<small>dh</small></span></li><li><span class="name">Chicken burger</span><span class="price">35<small>dh</small></span></li></ul><p class="extra">Extra fromage : +5 dh</p></div></section><section class="cat" id="sandwichs"><div class="wrap"><h2>Sandwichs</h2><ul class="items"><li><span class="name">Sandwich mixte</span><span class="price">26<small>dh</small></span></li><li><span class="name">Sandwich thon</span><span class="price">18<small>dh</small></span></li><li><span class="name">Sandwich viande hachée</span><span class="price">23<small>dh</small></span></li><li><span class="name">Sandwich dinde</span><span class="price">23<small>dh</small></span></li></ul><p class="extra">Extra fromage : +5 dh</p></div></section><section class="cat" id="salade"><div class="wrap"><h2>Salade</h2><div class="shot"><img src="img/salade.jpg" alt="Salade fitness au poulet grillé et aux œufs" loading="lazy" decoding="async" width="900" height="675"></div><ul class="items"><li><span class="name">Salade fitness<span class="desc">Riz, pommes de terre, pâtes, poulet, dinde fumée, thon, mayonnaise : le tout mélangé</span></span><span class="price">30<small>dh</small></span></li></ul><p class="extra">Extra fromage : +5 dh</p></div></section><section class="cat" id="jus"><div class="wrap"><h2>Jus</h2><div class="shot"><img src="img/jus.jpg" alt="Jus d'orange et jus d'avocat frais" loading="lazy" decoding="async" width="900" height="675"></div><ul class="items"><li><span class="name">Jus Pomme</span><span class="price">15<small>dh</small></span></li><li><span class="name">Jus Banane</span><span class="price">15<small>dh</small></span></li><li><span class="name">Jus Orange</span><span class="price">15<small>dh</small></span></li><li><span class="name">Jus Avocat</span><span class="price">18<small>dh</small></span></li><li><span class="name">Jus Fraise</span><span class="price">20<small>dh</small></span></li><li><span class="name">Jus Mangue</span><span class="price">20<small>dh</small></span></li><li><span class="name">Jus Ananas</span><span class="price">20<small>dh</small></span></li><li><span class="name">Panaché</span><span class="price">25<small>dh</small></span></li></ul></div></section><section class="cat" id="boissons"><div class="wrap"><h2>Boissons</h2><div class="shot"><img src="img/cafe.jpg" alt="Café noir et thé à la menthe sur un plateau" loading="lazy" decoding="async" width="900" height="675"></div><ul class="items"><li><span class="name">Café noir</span><span class="price">13<small>dh</small></span></li><li><span class="name">Café crème</span><span class="price">13<small>dh</small></span></li><li><span class="name">Cappuccino</span><span class="price">13<small>dh</small></span></li><li><span class="name">Lait chaud</span><span class="price">13<small>dh</small></span></li><li><span class="name">Chocolat chaud</span><span class="price">13<small>dh</small></span></li><li><span class="name">Thé marocain</span><span class="price">13<small>dh</small></span></li><li><span class="name">Eau minérale 33 cl</span><span class="price">4<small>dh</small></span></li><li><span class="name">Eau minérale 1,5 L</span><span class="price">8<small>dh</small></span></li><li><span class="name">Sodas<span class="desc">8 dh avec un plat</span></span><span class="price">10<small>dh</small></span></li></ul></div></section>
+<section class="review" id="avis"><div class="wrap">
+  <h2>Un mot<br>sur Google&nbsp;?</h2>
+  <p>Vous avez aimé&nbsp;? Votre avis aide d’autres clients à nous trouver et nous fait vraiment plaisir.</p>
+  <div class="stars" aria-hidden="true"><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.00,6.00 L61.17,36.63 L93.75,37.79 L68.07,57.87 L77.04,89.21 L50.00,71.00 L22.96,89.21 L31.93,57.87 L6.25,37.79 L38.83,36.63Z"/></svg><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.00,6.00 L61.17,36.63 L93.75,37.79 L68.07,57.87 L77.04,89.21 L50.00,71.00 L22.96,89.21 L31.93,57.87 L6.25,37.79 L38.83,36.63Z"/></svg><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.00,6.00 L61.17,36.63 L93.75,37.79 L68.07,57.87 L77.04,89.21 L50.00,71.00 L22.96,89.21 L31.93,57.87 L6.25,37.79 L38.83,36.63Z"/></svg><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.00,6.00 L61.17,36.63 L93.75,37.79 L68.07,57.87 L77.04,89.21 L50.00,71.00 L22.96,89.21 L31.93,57.87 L6.25,37.79 L38.83,36.63Z"/></svg><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.00,6.00 L61.17,36.63 L93.75,37.79 L68.07,57.87 L77.04,89.21 L50.00,71.00 L22.96,89.21 L31.93,57.87 L6.25,37.79 L38.83,36.63Z"/></svg></div>
+  <a class="btn" href="https://search.google.com/local/writereview?placeid=ChIJp6zqmKJLmA0R_vPUCpkGPLo" target="_blank" rel="noopener">Laisser un avis <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg></a>
+</div></section>
+</main>
+<footer><div class="wrap">
+  <img class="flogo" src="img/logo.jpg" width="480" height="480" alt="Mimi Star – Café &amp; Restaurant" loading="lazy">
+  <p><a href="tel:+212754520190">07 54 52 01 90</a> · Instagram <a href="https://instagram.com/Mimistarfood" target="_blank" rel="noopener">@Mimistarfood</a></p>
+  <p>Des ingrédients frais. Une touche de passion.</p>
+</div></footer>
+<div class="bar"><div>
+  <a href="tel:+212754520190"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>Appeler</a>
+  <a href="https://wa.me/212754520190" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.6z"/></svg>WhatsApp</a>
+  <a class="rev" href="https://search.google.com/local/writereview?placeid=ChIJp6zqmKJLmA0R_vPUCpkGPLo" target="_blank" rel="noopener"><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.00,6.00 L61.17,36.63 L93.75,37.79 L68.07,57.87 L77.04,89.21 L50.00,71.00 L22.96,89.21 L31.93,57.87 L6.25,37.79 L38.83,36.63Z"/></svg>Avis Google</a>
+</div></div>
+
+<script>
+(function(){
+  var nav=document.querySelector('.catnav ul');
+  var links=[].slice.call(document.querySelectorAll('.catnav a'));
+  var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  var cur=-1;
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){
+    if(!e.isIntersecting)return;
+    var i=secs.indexOf(e.target);if(i===cur)return;cur=i;
+    links.forEach(function(l,j){l.classList.toggle('on',i===j);});
+    var on=links[i];if(on&&nav)nav.scrollTo({left:on.offsetLeft-nav.clientWidth/2+on.offsetWidth/2,behavior:'smooth'});
+  });},{rootMargin:'-30% 0px -60% 0px'});
+  secs.forEach(function(s){if(s)io.observe(s);});
+})();
+</script>
+
+</body>
+</html>
