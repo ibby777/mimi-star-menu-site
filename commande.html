@@ -138,6 +138,11 @@ footer a { color: var(--paper); text-underline-offset: 3px; }
 .hero__sub { margin: 0 auto; max-width: 28ch; color: #d3c9b4; }
 .flogo { width: 120px; border-radius: 50%; }
 @media (prefers-reduced-motion: reduce) { .hero__logo { animation: none; } }
+
+.lang { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(12,11,9,.72); border: 1.5px solid #3d3527; }
+.lang button { min-width: 44px; height: 36px; border: 0; border-radius: 999px; background: transparent; color: var(--paper); font: 700 14px/1 "Bricolage Grotesque", system-ui, sans-serif; letter-spacing: .06em; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.lang button.on { background: var(--saffron); color: var(--ink); }
+.hero__top .wrap { justify-content: space-between !important; align-items: center; }
 /* ---------- order version ---------- */
 .items li { align-items: center; }
 .items .name { flex: 1; }
@@ -198,6 +203,7 @@ body { padding-bottom: 150px; }
 <header class="hero">
   <div class="hero__photo"><img src="img/interior.jpg" alt="L’intérieur de Mimi Star : tables en bois, fauteuils beiges et éclairage chaleureux" width="1600" height="1069" fetchpriority="high"></div>
   <div class="hero__top"><div class="wrap">
+    <div class="lang" role="group" aria-label="Langue / Language / Idioma"><button type="button" data-l="fr">FR</button><button type="button" data-l="en">EN</button><button type="button" data-l="es">ES</button></div>
     <a class="pill" href="https://search.google.com/local/writereview?placeid=ChIJp6zqmKJLmA0R_vPUCpkGPLo" target="_blank" rel="noopener"><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.00,6.00 L61.17,36.63 L93.75,37.79 L68.07,57.87 L77.04,89.21 L50.00,71.00 L22.96,89.21 L31.93,57.87 L6.25,37.79 L38.83,36.63Z"/></svg>Avis Google</a>
   </div></div>
   <div class="hero__body"><div class="wrap">
@@ -232,10 +238,10 @@ body { padding-bottom: 150px; }
   <a href="https://wa.me/212754520190" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.6z"/></svg>WhatsApp</a>
   <a class="rev" href="https://search.google.com/local/writereview?placeid=ChIJp6zqmKJLmA0R_vPUCpkGPLo" target="_blank" rel="noopener"><svg class="" viewBox="0 0 100 100" aria-hidden="true"><path d="M50.00,6.00 L61.17,36.63 L93.75,37.79 L68.07,57.87 L77.04,89.21 L50.00,71.00 L22.96,89.21 L31.93,57.87 L6.25,37.79 L38.83,36.63Z"/></svg>Avis Google</a>
 </div></div>
-<div class="cartbar" id="cartbar"><button type="button"><span><i id="cnt">0</i>Voir ma commande</span><span id="sum">0 dh</span></button></div>
+<div class="cartbar" id="cartbar"><button type="button"><span><i id="cnt">0</i>Voir ma commande</span><span id="sum" data-noi18n>0 dh</span></button></div>
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Ma commande"><div class="sheet__bg"></div><div class="sheet__box">
   <h2>Ma commande<button type="button" id="close" aria-label="Fermer">✕</button></h2>
-  <ul class="lines" id="lines"></ul>
+  <ul class="lines" id="lines" data-noi18n></ul>
   <div class="total"><span>Total</span><span id="total">0 dh</span></div>
   <label class="f">Votre nom<input type="text" id="who" autocomplete="name" required></label>
   <label class="f">Remarque (facultatif)<textarea id="rem" rows="2" maxlength="300" placeholder="Ex. sans oignon, étage, point de repère…"></textarea></label>
@@ -244,10 +250,45 @@ body { padding-bottom: 150px; }
   <div class="locbox" id="locbox" hidden><p>Frais de livraison : <b>5 à 20 dh</b> selon la distance depuis le restaurant, confirmés sur WhatsApp.</p><p class="loc">Après l’envoi, envoyez-nous votre position sur WhatsApp.</p></div>
   <div class="grp">Paiement</div>
   <div class="pay" role="radiogroup" aria-label="Mode de paiement"><label><input type="radio" name="pay" value="cash"><span>Espèces</span></label><label><input type="radio" name="pay" value="virement"><span>Par virement</span></label></div>
-  <p class="note-pay" id="paynote"></p><p class="err" id="err" role="alert"></p>
+  <p class="note-pay" id="paynote" data-noi18n></p><p class="err" id="err" role="alert" data-noi18n></p>
   <button type="button" class="send" id="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21l1.6-4.7A8.5 8.5 0 1 1 8 19.6z"/></svg>Envoyer sur WhatsApp</button>
   <button type="button" class="clear" id="clear">Vider la commande</button>
 </div></div>
+<script>(function(){
+var D={"Le menu.": ["The menu.", "La carta."], "Des ingrédients frais. Une touche de passion.": ["Fresh ingredients. A touch of passion.", "Ingredientes frescos. Un toque de pasión."], "Laisser un avis Google": ["Leave a Google review", "Dejar una reseña en Google"], "Appeler": ["Call", "Llamar"], "Avis Google": ["Google review", "Reseña Google"], "Un mot": ["A word", "Unas palabras"], "sur Google ?": ["on Google?", "en Google?"], "Vous avez aimé ? Votre avis aide d’autres clients à nous trouver et nous fait vraiment plaisir.": ["Enjoyed it? Your review helps other customers find us and means a lot to us.", "¿Le ha gustado? Su opinión ayuda a otros clientes a encontrarnos y nos hace mucha ilusión."], "Laisser un avis": ["Leave a review", "Dejar una reseña"], "Menu – Mimi Star Café & Restaurant": ["Menu – Mimi Star Café & Restaurant", "Carta – Mimi Star Café & Restaurante"], "Commander – Mimi Star Café & Restaurant": ["Order – Mimi Star Café & Restaurant", "Pedir – Mimi Star Café & Restaurante"], "Mimi Star – Menu": ["Mimi Star – Menu", "Mimi Star – Carta"], "Plats": ["Main dishes", "Platos"], "Pâtes": ["Pasta", "Pastas"], "Sandwichs": ["Sandwiches", "Sándwiches"], "Salade": ["Salad", "Ensalada"], "Jus": ["Juices", "Zumos"], "Boissons": ["Drinks", "Bebidas"], "Maison": ["House special", "De la casa"], "Par commande": ["On order", "Por encargo"], "Extra fromage : +5 dh": ["Extra cheese: +5 dh", "Queso extra: +5 dh"], "Pizza Thon": ["Tuna Pizza", "Pizza de atún"], "Pizza Poulet": ["Chicken Pizza", "Pizza de pollo"], "Pizza Mixte": ["Mixed Pizza", "Pizza mixta"], "Pizza Jambon / Charcuterie": ["Ham / Cold Cuts Pizza", "Pizza de jamón / embutidos"], "Pizza Quatre Saisons": ["Four Seasons Pizza", "Pizza cuatro estaciones"], "Pizza Quatre Fromages": ["Four Cheese Pizza", "Pizza cuatro quesos"], "Pizza Viande Hachée": ["Minced Meat Pizza", "Pizza de carne picada"], "Pizza Végétarienne": ["Vegetarian Pizza", "Pizza vegetariana"], "Pizza Fruit de mer": ["Seafood Pizza", "Pizza de marisco"], "Plat Viande Hachée": ["Minced Meat Plate", "Plato de carne picada"], "Plat Dinde": ["Turkey Plate", "Plato de pavo"], "Plat Nugget": ["Nugget Plate", "Plato de nuggets"], "Plat Mixte": ["Mixed Plate", "Plato mixto"], "Émincé de Poulet": ["Chicken Émincé", "Emincé de pollo"], "Émincé de Bœuf": ["Beef Émincé", "Emincé de ternera"], "Plat Chicken": ["Chicken Plate", "Plato de pollo"], "Napolitaine": ["Napolitana", "Napolitana"], "Fruits de mer": ["Seafood", "Marisco"], "Bolognese": ["Bolognese", "Boloñesa"], "Pasticcio Dinde": ["Turkey Pasticcio", "Pasticcio de pavo"], "Pasticcio Dinde Fumée": ["Smoked Turkey Pasticcio", "Pasticcio de pavo ahumado"], "Pasticcio viande hachée": ["Minced Meat Pasticcio", "Pasticcio de carne picada"], "Pasticcio mixte": ["Mixed Pasticcio", "Pasticcio mixto"], "Pasticcio Fruits de mer": ["Seafood Pasticcio", "Pasticcio de marisco"], "Sandwich mixte": ["Mixed Sandwich", "Sándwich mixto"], "Sandwich thon": ["Tuna Sandwich", "Sándwich de atún"], "Sandwich viande hachée": ["Minced Meat Sandwich", "Sándwich de carne picada"], "Sandwich dinde": ["Turkey Sandwich", "Sándwich de pavo"], "Tacos jambon": ["Ham Tacos", "Tacos de jamón"], "Tacos dinde": ["Turkey Tacos", "Tacos de pavo"], "Tacos mixte": ["Mixed Tacos", "Tacos mixtos"], "Tacos viande hachée": ["Minced Meat Tacos", "Tacos de carne picada"], "Tacos nugget": ["Nugget Tacos", "Tacos de nuggets"], "Tacos cordon bleu": ["Cordon Bleu Tacos", "Tacos cordon bleu"], "Tacos gratiné": ["Gratin Tacos", "Tacos gratinados"], "Salade fitness": ["Fitness Salad", "Ensalada fitness"], "Riz, pommes de terre, pâtes, poulet, dinde fumée, thon, mayonnaise : le tout mélangé": ["Rice, potatoes, pasta, chicken, smoked turkey, tuna, mayonnaise: all mixed together", "Arroz, patatas, pasta, pollo, pavo ahumado, atún, mayonesa: todo mezclado"], "Jus Pomme": ["Apple Juice", "Zumo de manzana"], "Jus Banane": ["Banana Juice", "Zumo de plátano"], "Jus Orange": ["Orange Juice", "Zumo de naranja"], "Jus Avocat": ["Avocado Juice", "Zumo de aguacate"], "Jus Fraise": ["Strawberry Juice", "Zumo de fresa"], "Jus Mangue": ["Mango Juice", "Zumo de mango"], "Jus Ananas": ["Pineapple Juice", "Zumo de piña"], "Panaché": ["Mixed Fruit Juice", "Zumo mixto"], "Café noir": ["Black Coffee", "Café solo"], "Café crème": ["Coffee with Milk", "Café con leche"], "Lait chaud": ["Hot Milk", "Leche caliente"], "Chocolat chaud": ["Hot Chocolate", "Chocolate caliente"], "Thé marocain": ["Moroccan Tea", "Té marroquí"], "Eau minérale 33 cl": ["Mineral Water 33 cl", "Agua mineral 33 cl"], "Eau minérale 1,5 L": ["Mineral Water 1.5 L", "Agua mineral 1,5 L"], "Sodas": ["Sodas", "Refrescos"], "8 dh avec un plat": ["8 dh with a meal", "8 dh con una comida"], "Touchez": ["Tap", "Toque"], "pour ajouter vos plats, puis envoyez votre commande sur WhatsApp.": ["to add your dishes, then send your order on WhatsApp.", "para añadir sus platos y envíe su pedido por WhatsApp."], "Voir ma commande": ["View my order", "Ver mi pedido"], "Ma commande": ["My order", "Mi pedido"], "Votre nom": ["Your name", "Su nombre"], "Remarque (facultatif)": ["Note (optional)", "Nota (opcional)"], "Ex. sans oignon, étage, point de repère…": ["E.g. no onion, floor, landmark…", "Ej. sin cebolla, piso, punto de referencia…"], "Mode": ["Order type", "Tipo de pedido"], "À emporter": ["Takeaway", "Para llevar"], "Livraison": ["Delivery", "Entrega a domicilio"], "Frais de livraison :": ["Delivery fee:", "Gastos de envío:"], "5 à 20 dh": ["5 to 20 dh", "5 a 20 dh"], "selon la distance depuis le restaurant, confirmés sur WhatsApp.": ["depending on the distance from the restaurant, confirmed on WhatsApp.", "según la distancia al restaurante, confirmados por WhatsApp."], "Après l’envoi, envoyez-nous votre position sur WhatsApp.": ["After sending, share your location with us on WhatsApp.", "Tras enviar, mándenos su ubicación por WhatsApp."], "Paiement": ["Payment", "Pago"], "Espèces": ["Cash", "Efectivo"], "Par virement": ["Bank transfer", "Transferencia"], "Après l’envoi, vous recevrez le RIB sur WhatsApp pour payer par virement.": ["After sending, you will receive the bank details (RIB) on WhatsApp to pay by transfer.", "Tras enviar, recibirá el RIB por WhatsApp para pagar por transferencia."], "Vous payez à la remise de la commande.": ["You pay when you receive your order.", "Paga al recibir el pedido."], "Envoyer sur WhatsApp": ["Send on WhatsApp", "Enviar por WhatsApp"], "Vider la commande": ["Clear order", "Vaciar el pedido"], "Indiquez votre nom.": ["Please enter your name.", "Indique su nombre."], "Choisissez : à emporter ou livraison.": ["Choose takeaway or delivery.", "Elija: para llevar o entrega."], "Choisissez le mode de paiement.": ["Choose a payment method.", "Elija el método de pago."], "Extra fromage – Burgers": ["Extra cheese – Burgers", "Queso extra – Burgers"], "Extra fromage – Sandwichs": ["Extra cheese – Sandwiches", "Queso extra – Sándwiches"], "Extra fromage – Salade": ["Extra cheese – Salad", "Queso extra – Ensalada"]}, LANGS=["fr","en","es"], lang="fr", orig=new WeakMap();
+try{lang=localStorage.getItem("mimi-lang")||"fr"}catch(e){}
+if(LANGS.indexOf(lang)<0)lang="fr";
+function norm(s){return s.trim().replace(/ /g," ")}
+function tr(s){var e=D[norm(s)];return(lang==="fr"||!e)?s:e[lang==="en"?0:1]}
+window.__tr=tr;window.__lang=function(){return lang};
+function apply(){
+  document.documentElement.lang=lang;
+  var w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,{acceptNode:function(n){
+    var p=n.parentNode;if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)||p.closest("[data-noi18n]"))return NodeFilter.FILTER_REJECT;
+    return n.nodeValue.trim()?NodeFilter.FILTER_ACCEPT:NodeFilter.FILTER_REJECT}});
+  var n;while((n=w.nextNode())){
+    var o=orig.get(n);if(o===undefined){o=n.nodeValue;orig.set(n,o)}
+    var k=o.trim(),e=D[norm(o)],out=o;
+    if(lang!=="fr"&&e)out=o.replace(k,e[lang==="en"?0:1]);
+    if(n.nodeValue!==out)n.nodeValue=out;
+  }
+  [].forEach.call(document.querySelectorAll("[placeholder]"),function(el){
+    if(!el.dataset.fr)el.dataset.fr=el.getAttribute("placeholder");
+    el.setAttribute("placeholder",lang==="fr"?el.dataset.fr:tr(el.dataset.fr));
+  });
+  if(!document.documentElement.dataset.title)document.documentElement.dataset.title=document.title;
+  document.title=tr(document.documentElement.dataset.title);
+  [].forEach.call(document.querySelectorAll(".lang button"),function(b){
+    var on=b.dataset.l===lang;b.classList.toggle("on",on);b.setAttribute("aria-pressed",on)});
+}
+document.addEventListener("click",function(e){
+  var b=e.target.closest(".lang button");if(!b)return;
+  lang=b.dataset.l;try{localStorage.setItem("mimi-lang",lang)}catch(x){}
+  apply();document.dispatchEvent(new Event("langchange"));
+});
+apply();
+})();
+</script>
 <script>
 (function(){
   var nav=document.querySelector('.catnav ul');
@@ -264,7 +305,7 @@ body { padding-bottom: 150px; }
 })();
 </script>
 <script>(function(){
-var PHONE="212754520190", KEY="mimi-cart-v1", cart={};
+var tr=window.__tr||function(s){return s},PHONE="212754520190", KEY="mimi-cart-v1", cart={};
 try{cart=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
 var info={};
 [].forEach.call(document.querySelectorAll(".items li[data-id]"),function(li){
@@ -295,7 +336,7 @@ function render(){
     Object.keys(cart).forEach(function(k){
       var li=document.createElement("li");
       li.innerHTML='<span class="name"></span><span class="step"><button type="button" aria-label="Moins">−</button><b></b><button type="button" aria-label="Plus">+</button></span><span class="price"></span>';
-      li.querySelector(".name").textContent=info[k].n;
+      li.querySelector(".name").textContent=tr(info[k].n);
       li.querySelector("b").textContent=cart[k];
       li.querySelector(".price").textContent=cart[k]*unit(k)+" dh";
       var b=li.querySelectorAll("button");
@@ -323,15 +364,15 @@ var locbox=document.getElementById("locbox");
 }});
 [].forEach.call(document.querySelectorAll("input[name=pay]"),function(r){r.onchange=function(){
   err.textContent="";
-  pn.textContent=r.value==="virement"?"Après l’envoi, vous recevrez le RIB sur WhatsApp pour payer par virement.":"Vous payez à la remise de la commande.";
+  pn.textContent=tr(r.value==="virement"?"Après l’envoi, vous recevrez le RIB sur WhatsApp pour payer par virement.":"Vous payez à la remise de la commande.");
 }});
 send.onclick=function(){
   var T=totals();if(!T.n)return;
   var who=document.getElementById("who").value.trim(),
       mode=document.querySelector("input[name=mode]:checked"),pay=document.querySelector("input[name=pay]:checked");
-  if(!who){err.textContent="Indiquez votre nom.";return}
-  if(!mode){err.textContent="Choisissez : à emporter ou livraison.";return}
-  if(!pay){err.textContent="Choisissez le mode de paiement.";return}
+  if(!who){err.textContent=tr("Indiquez votre nom.");return}
+  if(!mode){err.textContent=tr("Choisissez : à emporter ou livraison.");return}
+  if(!pay){err.textContent=tr("Choisissez le mode de paiement.");return}
   var d=mode.value==="deliv",m=["Bonjour Mimi Star, je souhaite commander :",""];
   Object.keys(cart).forEach(function(k){m.push("• "+cart[k]+" × "+info[k].n+" — "+cart[k]*unit(k)+" dh")});
   m.push("","Total : "+T.t+" dh"+(d?" + livraison (5 à 20 dh)":""));
@@ -342,6 +383,7 @@ send.onclick=function(){
   m.push("Paiement : "+(pay.value==="virement"?"Par virement — merci de m’envoyer le RIB":"Espèces"));
   window.open("https://wa.me/"+PHONE+"?text="+encodeURIComponent(m.join("\n")),"_blank");
 };
+document.addEventListener("langchange",function(){err.textContent="";var p=document.querySelector("input[name=pay]:checked");if(p)p.onchange();render()});
 render();
 })();
 </script>
